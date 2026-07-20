@@ -582,19 +582,31 @@
                 <input type="checkbox" id="analogSoundToggle" onchange="toggleAnalogSound()"
                     style="width: 20px; height: 20px; cursor: pointer;">
             </div>
-            <div id="scheduleList"></div>
-            <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: space-between;">
-                <button class="btn btn-secondary" onclick="addPeriod()">+ Új óra</button>
-                <div style="display: flex; gap: 10px;">
-                    <button class="btn btn-secondary" onclick="closeSettings()">Mégse</button>
-                    <button class="btn btn-primary" onclick="saveSettings()">Mentés</button>
+            <div
+                style="margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                <span>Csak időt mutasson (ki-becserngetés nélkül)</span>
+                <input type="checkbox" id="timeOnlyToggle" onchange="toggleTimeOnly()"
+                    style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <div id="scheduleSection">
+                <div id="scheduleList"></div>
+                <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: space-between;">
+                    <button class="btn btn-secondary" onclick="addPeriod()">+ Új óra</button>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary" onclick="closeSettings()">Mégse</button>
+                        <button class="btn btn-primary" onclick="saveSettings()">Mentés</button>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; text-align: center; display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn btn-secondary" onclick="setShortSchedule()"
+                        style="font-size: 12px; padding: 5px 10px;">Rövidített rend</button>
+                    <button class="btn btn-danger" onclick="resetSettings()"
+                        style="font-size: 12px; padding: 5px 10px;">Alaphelyzet</button>
                 </div>
             </div>
-            <div style="margin-top: 20px; text-align: center; display: flex; gap: 10px; justify-content: center;">
-                <button class="btn btn-secondary" onclick="setShortSchedule()"
-                    style="font-size: 12px; padding: 5px 10px;">Rövidített rend</button>
-                <button class="btn btn-danger" onclick="resetSettings()"
-                    style="font-size: 12px; padding: 5px 10px;">Alaphelyzet</button>
+            <div id="scheduleHiddenClose"
+                style="display:none; margin-top: 20px; display: none; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeSettings()">Bezárás</button>
             </div>
         </div>
     </div>
@@ -744,6 +756,7 @@
 
         let analogTheme = localStorage.getItem('analogTheme') || 'light';
         let analogSoundEnabled = localStorage.getItem('analogSoundEnabled') === 'true';
+        let timeOnlyMode = localStorage.getItem('timeOnlyMode') === 'true';
         let audioCtx = null;
 
         function toggleAnalogTheme() {
@@ -839,6 +852,41 @@
 
             const soundCheckbox = document.getElementById('analogSoundToggle');
             if (soundCheckbox) soundCheckbox.checked = analogSoundEnabled;
+
+            const timeOnlyCheckbox = document.getElementById('timeOnlyToggle');
+            if (timeOnlyCheckbox) timeOnlyCheckbox.checked = timeOnlyMode;
+
+            applyTimeOnlyMode();
+        }
+
+        function toggleTimeOnly() {
+            const checkbox = document.getElementById('timeOnlyToggle');
+            timeOnlyMode = checkbox.checked;
+            localStorage.setItem('timeOnlyMode', timeOnlyMode);
+            applyTimeOnlyMode();
+            updateScheduleState();
+        }
+
+        function applyTimeOnlyMode() {
+            const scheduleSection = document.getElementById('scheduleSection');
+            const closeBtnDiv = document.getElementById('scheduleHiddenClose');
+            const countdown = document.getElementById('countdown');
+            const nextClass = document.getElementById('nextClass');
+
+            if (timeOnlyMode) {
+                if (scheduleSection) scheduleSection.style.display = 'none';
+                if (closeBtnDiv) closeBtnDiv.style.display = 'flex';
+                if (countdown) countdown.style.display = 'none';
+                if (nextClass) nextClass.style.display = 'none';
+                // Reset background and digit color to default
+                document.documentElement.style.setProperty('--digit-color', '#ffffff');
+                document.body.style.background = 'linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%)';
+            } else {
+                if (scheduleSection) scheduleSection.style.display = 'block';
+                if (closeBtnDiv) closeBtnDiv.style.display = 'none';
+                if (countdown) countdown.style.display = '';
+                if (nextClass) nextClass.style.display = '';
+            }
         }
 
         function updateScheduleState() {
@@ -886,34 +934,38 @@
             }
 
             // Update Colors
-            const color = isClass ? '#ff4444' : '#4caf50';
-            document.documentElement.style.setProperty('--digit-color', color);
-            const background = isClass
-                ? 'linear-gradient(135deg, #501a1a 0%, #2a0a0a 100%)'
-                : 'linear-gradient(135deg, #1a501a 0%, #0a2a0a 100%)';
-            document.body.style.background = background;
+            if (!timeOnlyMode) {
+                const color = isClass ? '#ff4444' : '#4caf50';
+                document.documentElement.style.setProperty('--digit-color', color);
+                const background = isClass
+                    ? 'linear-gradient(135deg, #501a1a 0%, #2a0a0a 100%)'
+                    : 'linear-gradient(135deg, #1a501a 0%, #0a2a0a 100%)';
+                document.body.style.background = background;
+            }
 
             const el = document.getElementById('countdown');
             const nextEl = document.getElementById('nextClass');
 
-            if (targetTime !== -1) {
-                const diff = targetTime - totalSeconds;
-                const m = Math.floor(diff / 60);
-                const s = diff % 60;
-                el.textContent = `${text} ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-                nextEl.textContent = nextClassText;
+            if (!timeOnlyMode) {
+                if (targetTime !== -1) {
+                    const diff = targetTime - totalSeconds;
+                    const m = Math.floor(diff / 60);
+                    const s = diff % 60;
+                    el.textContent = `${text} ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                    nextEl.textContent = nextClassText;
 
-                if (diff <= 5 && diff > 0) {
-                    playWarningSound();
-                }
-            } else {
-                const lastEnd = kicsengetes[kicsengetes.length - 1][0] * 3600 + kicsengetes[kicsengetes.length - 1][1] * 60;
-                if (totalSeconds >= lastEnd) {
-                    el.textContent = 'Tanítás vége';
-                    nextEl.textContent = '';
+                    if (diff <= 5 && diff > 0) {
+                        playWarningSound();
+                    }
                 } else {
-                    el.textContent = '';
-                    nextEl.textContent = '';
+                    const lastEnd = kicsengetes[kicsengetes.length - 1][0] * 3600 + kicsengetes[kicsengetes.length - 1][1] * 60;
+                    if (totalSeconds >= lastEnd) {
+                        el.textContent = 'Tanítás vége';
+                        nextEl.textContent = '';
+                    } else {
+                        el.textContent = '';
+                        nextEl.textContent = '';
+                    }
                 }
             }
         }
@@ -1145,6 +1197,7 @@
 
         initAnalogClock();
         applyAnalogTheme();
+        applyTimeOnlyMode();
 
         // Clock Mode Toggle
         const clockModeBtn = document.getElementById('clockModeBtn');
