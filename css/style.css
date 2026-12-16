@@ -1,79 +1,997 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto:400,500,500i,700,700i,900,900i&subset=latin-ext');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Oxanium:wght@700&family=Wallpoet&display=swap');
+/* ==========================================================================
+   FLIP CLOCK – stylesheet
+   1. Theme tokens (defaults = "Midnight" dark theme)
+   2. Theme definitions ([data-theme] on <html>)
+   3. Base / layout
+   4. Flip clock
+   5. Analog clock
+   6. Bars & status
+   7. Controls & settings
+   8. Theme picker
+   ========================================================================== */
 
+/* 1. Theme tokens ---------------------------------------------------------- */
+:root {
+    --clock-size: min(18vw, 35vh);
+
+    --font-main: 'Roboto Mono', monospace;
+
+    /* Page */
+    --bg-color: #1a1a1a;
+    --bg-tint: #1f4a1f;
+    --bg-gradient: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    --bg-class: linear-gradient(135deg, #501a1a 0%, #2a0a0a 100%);
+    --bg-break: linear-gradient(135deg, #1a501a 0%, #0a2a0a 100%);
+    --text: #ffffff;
+
+    /* Translucent bars */
+    --bar-bg: rgba(0, 0, 0, 0.3);
+
+    /* Flip clock */
+    --digit-color: #ffffff;
+    --digit-bg: linear-gradient(180deg, #4a4a4a 0%, #3a3a3a 50%, #2a2a2a 50%, #1a1a1a 100%);
+    --digit-border: #0a0a0a;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --digit-gloss: linear-gradient(to bottom, rgba(80, 80, 80, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #0a0a0a;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+
+    --wrapper-bg: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+    --wrapper-border: #1a1a1a;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --pin-bg: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    --heading-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+
+    /* Analog clock */
+    --analog-face: radial-gradient(circle at 30% 30%, #ffffff, #d0d0d0);
+    --analog-border: #333333;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.1),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.8), inset -5px -5px 15px rgba(0, 0, 0, 0.1);
+    --analog-hand: #000000;
+    --analog-marker: #000000;
+    --analog-marker-minor: rgba(0, 0, 0, 0.5);
+    --analog-number: #000000;
+    --analog-accent: #ff0000;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+
+    /* Controls */
+    --control-bg: rgba(255, 255, 255, 0.1);
+    --control-bg-hover: rgba(255, 255, 255, 0.3);
+    --control-color: #ffffff;
+    --control-ring: rgba(255, 255, 255, 0.35);
+
+    /* Settings */
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+    --panel-bg: #2a2a2a;
+    --panel-border: #444444;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --row-bg: rgba(255, 255, 255, 0.05);
+    --input-bg: #444444;
+    --input-border: #555555;
+    --input-color: #ffffff;
+
+    --btn-primary-bg: #4caf50;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #666666;
+    --btn-secondary-color: #ffffff;
+    --btn-danger-bg: #ff4444;
+    --btn-danger-color: #ffffff;
+
+    /* Theme picker */
+    --swatch-ring: rgba(255, 255, 255, 0.9);
+}
+
+/* 2. Theme definitions ----------------------------------------------------- */
+/* Dark pastel: Wisteria */
+:root[data-theme="wisteria"] {
+    --bg-color: #1c1828;
+    --bg-tint: #1e3d3a;
+    --bg-gradient: linear-gradient(135deg, #2a2438 0%, #1c1828 100%);
+    --bg-class: linear-gradient(135deg, #33243a 0%, #24141f 100%);
+    --bg-break: linear-gradient(135deg, #1f3a36 0%, #122422 100%);
+    --text: #ece7f7;
+    --bar-bg: rgba(20, 16, 32, 0.45);
+
+    --digit-color: #f1ebff;
+    --digit-bg: linear-gradient(180deg, #4b4266 0%, #3b3354 50%, #2d2642 50%, #221c33 100%);
+    --digit-border: #171224;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --digit-gloss: linear-gradient(to bottom, rgba(190, 170, 235, 0.18) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #171224;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+
+    --wrapper-bg: linear-gradient(145deg, #3d3456, #2b2440);
+    --wrapper-border: #1c1630;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(220, 200, 255, 0.1);
+
+    --pin-bg: linear-gradient(90deg, #1c1630 0%, #322a4c 50%, #1c1630 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(220, 200, 255, 0.12);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    --heading-shadow: 0 0 14px rgba(220, 200, 255, 0.2);
+
+    --analog-face: radial-gradient(circle at 30% 30%, #4e4568, #2a233e);
+    --analog-border: #1c1630;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.4),
+        inset 5px 5px 10px rgba(220, 200, 255, 0.08);
+    --analog-hand: #f1ebff;
+    --analog-marker: #f1ebff;
+    --analog-marker-minor: rgba(241, 235, 255, 0.45);
+    --analog-number: #f1ebff;
+    --analog-accent: #f5a9c4;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+    --control-bg: rgba(220, 200, 255, 0.1);
+    --control-bg-hover: rgba(220, 200, 255, 0.24);
+    --control-color: #f1ebff;
+    --control-ring: rgba(220, 200, 255, 0.45);
+
+    --overlay-bg: rgba(12, 9, 22, 0.82);
+    --panel-bg: #2c2540;
+    --panel-border: #453b63;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --row-bg: rgba(220, 200, 255, 0.06);
+    --input-bg: #3c3354;
+    --input-border: #544973;
+    --input-color: #f1ebff;
+
+    --btn-primary-bg: #8f7cc4;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #5d5480;
+    --btn-secondary-color: #f1ebff;
+    --btn-danger-bg: #d66a8a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(241, 235, 255, 0.95);
+}
+
+/* Dark pastel: Sea */
+:root[data-theme="sea"] {
+    --bg-color: #16242b;
+    --bg-tint: #1b3a3c;
+    --bg-gradient: linear-gradient(135deg, #1f313a 0%, #16242b 100%);
+    --bg-class: linear-gradient(135deg, #33242c 0%, #24161c 100%);
+    --bg-break: linear-gradient(135deg, #1f3a3c 0%, #122626 100%);
+    --text: #e3f2f1;
+    --bar-bg: rgba(10, 20, 25, 0.45);
+
+    --digit-color: #e8f8f6;
+    --digit-bg: linear-gradient(180deg, #3b5563 0%, #2e4552 50%, #233640 50%, #1a2931 100%);
+    --digit-border: #101c22;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --digit-gloss: linear-gradient(to bottom, rgba(150, 210, 215, 0.18) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #101c22;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+
+    --wrapper-bg: linear-gradient(145deg, #2f4756, #223440);
+    --wrapper-border: #14222a;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(190, 235, 230, 0.1);
+
+    --pin-bg: linear-gradient(90deg, #14222a 0%, #294050 50%, #14222a 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(190, 235, 230, 0.12);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    --heading-shadow: 0 0 14px rgba(190, 235, 230, 0.2);
+
+    --analog-face: radial-gradient(circle at 30% 30%, #3e5a69, #22343f);
+    --analog-border: #14222a;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.4),
+        inset 5px 5px 10px rgba(190, 235, 230, 0.08);
+    --analog-hand: #e8f8f6;
+    --analog-marker: #e8f8f6;
+    --analog-marker-minor: rgba(232, 248, 246, 0.45);
+    --analog-number: #e8f8f6;
+    --analog-accent: #f2a8a8;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+    --control-bg: rgba(190, 235, 230, 0.1);
+    --control-bg-hover: rgba(190, 235, 230, 0.24);
+    --control-color: #e8f8f6;
+    --control-ring: rgba(190, 235, 230, 0.45);
+
+    --overlay-bg: rgba(8, 16, 20, 0.82);
+    --panel-bg: #243640;
+    --panel-border: #3b5361;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --row-bg: rgba(190, 235, 230, 0.06);
+    --input-bg: #324954;
+    --input-border: #47606d;
+    --input-color: #e8f8f6;
+
+    --btn-primary-bg: #5fa8a4;
+    --btn-primary-color: #0f1c21;
+    --btn-secondary-bg: #4a6473;
+    --btn-secondary-color: #e8f8f6;
+    --btn-danger-bg: #d87070;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(232, 248, 246, 0.95);
+}
+
+/* Light pastel: Blossom */
+:root[data-theme="blossom"] {
+    --bg-color: #f6dde6;
+    --bg-tint: #bfe3d1;
+    --bg-gradient: linear-gradient(135deg, #fdeef2 0%, #f6dde6 100%);
+    --bg-class: linear-gradient(135deg, #fbd9de 0%, #f0bfc9 100%);
+    --bg-break: linear-gradient(135deg, #dcf2e6 0%, #bfe3d1 100%);
+    --text: #4a3540;
+    --bar-bg: rgba(255, 255, 255, 0.55);
+
+    --digit-color: #5a3d4a;
+    --digit-bg: linear-gradient(180deg, #fffafc 0%, #f8e6ed 50%, #efd7e0 50%, #e3c4d0 100%);
+    --digit-border: #d7b3c0;
+    --digit-shadow: 0 5px 15px rgba(150, 90, 115, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --digit-gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+    --digit-split: #c79cab;
+    --digit-split-shadow: 0 2px 4px rgba(150, 90, 115, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+    --wrapper-bg: linear-gradient(145deg, #fde7ee, #eccad6);
+    --wrapper-border: #d9b4c2;
+    --wrapper-shadow: 0 20px 50px rgba(150, 90, 115, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    --pin-bg: linear-gradient(90deg, #c79cab 0%, #f3d5df 50%, #c79cab 100%);
+    --pin-shadow: inset 0 1px 2px rgba(150, 90, 115, 0.35), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --separator-shadow: 0 4px 8px rgba(150, 90, 115, 0.2);
+    --heading-shadow: none;
+
+    --analog-face: radial-gradient(circle at 30% 30%, #fffafc, #f0d6e0);
+    --analog-border: #c79cab;
+    --analog-shadow: 0 20px 40px rgba(150, 90, 115, 0.3), inset 0 0 20px rgba(120, 70, 95, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.85), inset -5px -5px 15px rgba(120, 70, 95, 0.08);
+    --analog-hand: #5a3d4a;
+    --analog-marker: #5a3d4a;
+    --analog-marker-minor: rgba(90, 61, 74, 0.45);
+    --analog-number: #5a3d4a;
+    --analog-accent: #d96a8a;
+    --hand-shadow: 0 2px 5px rgba(150, 90, 115, 0.35);
+
+    --control-bg: rgba(120, 70, 95, 0.08);
+    --control-bg-hover: rgba(120, 70, 95, 0.18);
+    --control-color: #5a3d4a;
+    --control-ring: rgba(120, 70, 95, 0.4);
+
+    --overlay-bg: rgba(90, 50, 70, 0.25);
+    --panel-bg: #fff9fb;
+    --panel-border: #e8c9d4;
+    --panel-shadow: 0 10px 30px rgba(150, 90, 115, 0.25);
+    --row-bg: rgba(120, 70, 95, 0.05);
+    --input-bg: #f5e2ea;
+    --input-border: #d9b4c2;
+    --input-color: #4a3540;
+
+    --btn-primary-bg: #c98aa0;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #e6d0d9;
+    --btn-secondary-color: #4a3540;
+    --btn-danger-bg: #d96a7e;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(90, 61, 74, 0.85);
+}
+
+/* Light pastel: Mint */
+:root[data-theme="mint"] {
+    --bg-color: #d2ece1;
+    --bg-tint: #b9e3cd;
+    --bg-gradient: linear-gradient(135deg, #e8f6f0 0%, #d2ece1 100%);
+    --bg-class: linear-gradient(135deg, #fbe2e2 0%, #f1c6c6 100%);
+    --bg-break: linear-gradient(135deg, #d8f2e2 0%, #b9e3cd 100%);
+    --text: #33484a;
+    --bar-bg: rgba(255, 255, 255, 0.55);
+
+    --digit-color: #33504f;
+    --digit-bg: linear-gradient(180deg, #fafffc 0%, #e3f4ec 50%, #d3ebdf 50%, #c1e0d0 100%);
+    --digit-border: #a9cdbc;
+    --digit-shadow: 0 5px 15px rgba(70, 130, 110, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --digit-gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+    --digit-split: #8fb9a5;
+    --digit-split-shadow: 0 2px 4px rgba(70, 130, 110, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+    --wrapper-bg: linear-gradient(145deg, #e2f4eb, #c4e2d3);
+    --wrapper-border: #a9cdbc;
+    --wrapper-shadow: 0 20px 50px rgba(70, 130, 110, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    --pin-bg: linear-gradient(90deg, #8fb9a5 0%, #d6eee1 50%, #8fb9a5 100%);
+    --pin-shadow: inset 0 1px 2px rgba(70, 130, 110, 0.35), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --separator-shadow: 0 4px 8px rgba(70, 130, 110, 0.2);
+    --heading-shadow: none;
+
+    --analog-face: radial-gradient(circle at 30% 30%, #fafffc, #d6ede2);
+    --analog-border: #8fb9a5;
+    --analog-shadow: 0 20px 40px rgba(70, 130, 110, 0.28), inset 0 0 20px rgba(50, 100, 90, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.85), inset -5px -5px 15px rgba(50, 100, 90, 0.08);
+    --analog-hand: #33504f;
+    --analog-marker: #33504f;
+    --analog-marker-minor: rgba(51, 80, 79, 0.45);
+    --analog-number: #33504f;
+    --analog-accent: #e07a7a;
+    --hand-shadow: 0 2px 5px rgba(70, 130, 110, 0.35);
+
+    --control-bg: rgba(50, 100, 90, 0.08);
+    --control-bg-hover: rgba(50, 100, 90, 0.18);
+    --control-color: #33504f;
+    --control-ring: rgba(50, 100, 90, 0.4);
+
+    --overlay-bg: rgba(40, 75, 70, 0.25);
+    --panel-bg: #f6fdf9;
+    --panel-border: #bfdfd0;
+    --panel-shadow: 0 10px 30px rgba(70, 130, 110, 0.22);
+    --row-bg: rgba(50, 100, 90, 0.05);
+    --input-bg: #e2f3eb;
+    --input-border: #a9cdbc;
+    --input-color: #33484a;
+
+    --btn-primary-bg: #6fb8a0;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #cde6da;
+    --btn-secondary-color: #33484a;
+    --btn-danger-bg: #d97a7a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(51, 80, 79, 0.85);
+}
+
+/* 3. Base / layout --------------------------------------------------------- */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+    font-family: var(--font-main) !important;
 }
 
 body {
-  margin: 0;
-  font-family: 'Roboto', sans-serif;
-  font-family: 'JetBrains Mono', monospace;
-  justify-content: center;
-  min-height: 100vh;
-  min-width: 100vw;
+    background: var(--bg-gradient);
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: background 1s ease, color 0.4s ease;
+    text-transform: uppercase;
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  color: rgb(143, 206, 98);
-  background-color: #153c45;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+/* 4. Flip clock ------------------------------------------------------------ */
+.clock-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
 
-.header,
-.footer {
-  padding-left: 1rem;
-  padding-right: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #052129;
-  height: 7vh;
-  font-size: 3vw;
+.clock-wrapper {
+    background: var(--wrapper-bg);
+    padding: 2vmin 3vmin;
+    border-radius: 30px;
+    box-shadow: var(--wrapper-shadow);
+    border: 3px solid var(--wrapper-border);
+    transition: background 0.4s ease, border-color 0.4s ease;
 }
 
-.data {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  font-size: 10vw;
-  text-shadow: 5px 5px 10px rgb(41, 2, 34);
+.clock-container {
+    display: flex;
+    gap: 2vmin;
+    align-items: center;
 }
 
-#ora_van {
-  font-size: 4vw;
-  color: #aaa;
+.flip-unit {
+    position: relative;
+    width: var(--clock-size);
+    height: calc(var(--clock-size) * 1.4);
+    perspective: 1000px;
 }
 
-#clock-box {
-  font-family: 'JetBrains Mono', monospace;
-  margin-top: 1vw;
-  margin-bottom: 1vw;
-  font-size: 20vw;
+.digit {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--clock-size) * 0.9);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--digit-color);
+    background: var(--digit-bg);
+    border-radius: 20px;
+    box-shadow: var(--digit-shadow);
+    overflow: hidden;
+    border: 2px solid var(--digit-border);
+    transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
 }
 
-#name-day {
-  font-size: 3vw;
-  color: #aaa;
+/* Felső fél */
+.digit::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    top: 0;
+    left: 0;
+    background: var(--digit-gloss);
+    z-index: 1;
 }
 
-.wtr {
-  display: flex;
-  align-items: center;
+/* Középső vágás */
+.digit::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: var(--digit-split);
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: var(--digit-split-shadow);
 }
 
-.wtr img {
-  width: 6vw;
-  height: 6vw;
+/* Oldalsó tartók */
+.flip-unit::before,
+.flip-unit::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 20px;
+    background: var(--pin-bg);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    border-radius: 2px;
+    box-shadow: var(--pin-shadow);
+}
+
+.flip-unit::before {
+    left: -4px;
+}
+
+.flip-unit::after {
+    right: -4px;
+}
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.flip-card.flipping {
+    animation: flip 0.6s ease-in-out;
+}
+
+@keyframes flip {
+    0% {
+        transform: rotateX(0deg);
+    }
+
+    100% {
+        transform: rotateX(-180deg);
+    }
+}
+
+.separator {
+    font-size: calc(var(--clock-size) * 0.8);
+    line-height: 1;
+    font-weight: 700;
+    margin: 0 1vmin;
+    color: var(--digit-color);
+    text-shadow: var(--separator-shadow);
+    animation: blink 1s step-start infinite;
+    transition: color 0.4s ease;
+}
+
+@keyframes blink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 5. Analog clock ---------------------------------------------------------- */
+.analog-clock-wrapper {
+    display: none;
+    width: min(80vw, 63vh);
+    height: min(80vw, 63vh);
+    background: var(--analog-face);
+    border-radius: 50%;
+    box-shadow: var(--analog-shadow);
+    border: 8px solid var(--analog-border);
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+.analog-clock {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    border-radius: 4px;
+    z-index: 10;
+    transform: translateX(-50%);
+    box-shadow: var(--hand-shadow);
+}
+
+.hour-hand {
+    width: 8px;
+    height: 25%;
+    background: var(--analog-hand);
+    z-index: 11;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 42%;
+    background: var(--analog-hand);
+    z-index: 12;
+}
+
+.second-hand {
+    width: 2px;
+    height: 48%;
+    background: var(--analog-accent);
+    z-index: 13;
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: var(--analog-hand);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 14;
+}
+
+.marker {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 50%;
+    width: 0;
+    transform-origin: bottom center;
+}
+
+.marker::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--analog-marker);
+}
+
+.marker.hour::after {
+    width: 4px;
+    height: 20px;
+}
+
+.marker.minute::after {
+    width: 2px;
+    height: 10px;
+    background: var(--analog-marker-minor);
+}
+
+.clock-number {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(24px, 6vmin, 48px);
+    font-weight: bold;
+    color: var(--analog-number);
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+/* 6. Bars & status --------------------------------------------------------- */
+.weather-bar {
+    padding: clamp(10px, 10px + 1vw, 20px);
+    background: var(--bar-bg);
+    transition: background 0.4s ease;
+}
+
+.weather-icon {
+    width: clamp(24px, 5vw, 54px);
+    height: clamp(24px, 5vw, 54px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(16px, 4vw, 40px);
+}
+
+.weather-temp {
+    font-size: clamp(16px, 4vw, 40px);
+    font-weight: bold;
+    text-shadow: var(--heading-shadow);
+}
+
+.status-bar {
+    padding: clamp(15px, 12px + 1vw, 30px);
+    background: var(--bar-bg);
+    transition: background 0.4s ease;
+}
+
+.bottom-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+.date-info {
+    font-size: clamp(14px, 3vw, 42px);
+    text-align: left;
+    font-weight: bold;
+    text-shadow: var(--heading-shadow);
+}
+
+.day-name-info {
+    font-size: clamp(16px, 4vw, 42px);
+    font-weight: bold;
+    text-align: center;
+    text-shadow: var(--heading-shadow);
+}
+
+.nameday-info {
+    font-size: clamp(14px, 3vw, 42px);
+    text-align: right;
+    text-shadow: var(--heading-shadow);
+}
+
+.countdown-info {
+    font-size: clamp(14px, 3vw, 38px);
+    font-weight: bold;
+    margin-bottom: 0;
+    text-shadow: var(--heading-shadow);
+}
+
+.next-class-info {
+    font-size: clamp(14px, 3vw, 38px);
+    font-weight: bold;
+    margin-bottom: 0;
+    text-shadow: var(--heading-shadow);
+}
+
+/* 7. Controls & settings --------------------------------------------------- */
+.fullscreen-btn,
+.settings-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--control-bg);
+    border: none;
+    color: var(--control-color);
+    font-size: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.5s ease;
+}
+
+.fullscreen-btn:hover,
+.settings-btn:hover {
+    background: var(--control-bg-hover);
+}
+
+.settings-btn {
+    left: 80px;
+}
+
+.settings-btn:hover {
+    transform: rotate(180deg);
+}
+
+.settings-btn.clock-mode-btn {
+    left: 140px;
+}
+
+.settings-btn.theme-btn {
+    left: 200px;
+}
+
+
+
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-bg);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.settings-panel {
+    background: var(--panel-bg);
+    color: var(--text);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--panel-shadow);
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.settings-panel h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.setting-row {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--row-bg);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.setting-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--btn-primary-bg);
+}
+
+.schedule-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--row-bg);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.schedule-row input {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-color);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.schedule-row input[type="time"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="blossom"] .schedule-row input[type="time"],
+:root[data-theme="mint"] .schedule-row input[type="time"] {
+    color-scheme: light;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn-sm {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-color);
+}
+
+.btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-color);
+}
+
+.btn-danger {
+    background: var(--btn-danger-bg);
+    color: var(--btn-danger-color);
+}
+
+.settings-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.settings-actions>div {
+    display: flex;
+    gap: 10px;
+}
+
+.settings-presets {
+    margin-top: 20px;
+    text-align: center;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.settings-close-row {
+    margin-top: 20px;
+    display: none;
+    justify-content: flex-end;
+}
+
+/* 8. Theme picker ---------------------------------------------------------- */
+.theme-panel {
+    background: var(--panel-bg);
+    color: var(--text);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 460px;
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--panel-shadow);
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.theme-panel h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.theme-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid var(--panel-border);
+    background: var(--row-bg);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.theme-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--control-ring);
+}
+
+.theme-option[aria-checked="true"] {
+    border-color: var(--swatch-ring);
+    box-shadow: 0 0 0 2px var(--swatch-ring) inset;
+}
+
+.theme-swatches {
+    display: flex;
+    gap: 4px;
+}
+
+.theme-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.theme-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.theme-kind {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Responsive --------------------------------------------------------------- */
+/* Tablet és kisebb */
+@media (max-width: 992px) {
+    .clock-wrapper {
+        padding: 2vmin;
+    }
+
+    .digit::after {
+        height: 3px;
+    }
+
+    .flip-unit::before,
+    .flip-unit::after {
+        width: 6px;
+        height: 16px;
+    }
+}
+
+/* Mobil */
+@media (max-width: 576px) {
+    .clock-wrapper {
+        border-radius: 20px;
+    }
+
+    .digit {
+        border-radius: 12px;
+    }
+
+    .digit::after {
+        height: 2px;
+    }
+
+    .flip-unit::before,
+    .flip-unit::after {
+        width: 4px;
+        height: 12px;
+    }
+
+    .clock-container {
+        gap: 1vmin;
+    }
+
+    .fullscreen-btn,
+    .settings-btn {
+        top: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .fullscreen-btn {
+        left: 12px;
+    }
+
+    .settings-btn {
+        left: 60px;
+    }
+
+    .settings-btn.clock-mode-btn {
+        left: 108px;
+    }
+
+    .settings-btn.theme-btn {
+        left: 156px;
+    }
 }
