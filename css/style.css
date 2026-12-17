@@ -383,13 +383,64 @@ body {
     position: relative;
     width: var(--clock-size);
     height: calc(var(--clock-size) * 1.4);
-    perspective: 1000px;
 }
 
-.digit {
-    position: absolute;
+.flip-card {
+    position: relative;
     width: 100%;
     height: 100%;
+    --half-radius: 20px;
+    perspective: calc(var(--clock-size) * 2.4);
+    perspective-origin: 50% 50%;
+}
+
+/* A .flip-num a levágott félben, de a fél overflow: hidden es a 3D forgatás
+   mellett a .flip-num is része a 3D-s ternek – ezért a .flip-num
+   background-color nélkül a fél háttere látszik (a .flip-leaf-en). */
+
+/* A kártya mindkét fele (felső és alsó) ---------- */
+.flip-half {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+    background: var(--digit-bg);
+    background-size: 100% calc(var(--clock-size) * 1.4);
+    box-shadow: var(--digit-shadow);
+    transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+    z-index: 2;
+}
+
+/* A fix fél-rétegek a levelek ALATT vannak (a levelek ideiglenesen
+   takarják): a felső fél a legalsó, az alsó fölötte, a mozgó levelek
+   (old 20, new 25) fölöttük. */
+.flip-half.top {
+    top: 0;
+    border: 2px solid var(--digit-border);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    background-position: top;
+    z-index: 1;
+}
+
+.flip-half.bottom {
+    bottom: 0;
+    border: 2px solid var(--digit-border);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    background-position: bottom;
+    z-index: 2;
+}
+
+/* A .flip-num mindig a TELJES kártya magasságú szám, a fél levágja a
+   megfelelő felét: top levélben top: 0 -> a szám felső fele látszik,
+   bottom levélben bottom: 0 -> a szám alsó fele látszik. */
+.flip-num {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: calc(var(--clock-size) * 1.4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -397,43 +448,55 @@ body {
     line-height: 1;
     font-weight: 700;
     color: var(--digit-color);
-    background: var(--digit-bg);
-    border-radius: 20px;
-    box-shadow: var(--digit-shadow);
-    overflow: hidden;
-    border: 2px solid var(--digit-border);
-    transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+    background: none;
+    transition: color 0.4s ease;
 }
 
-/* Felső fél */
-.digit::before {
+/* A fix fél-rétegek a teljes kártya gradiensét viszik (a .flip-num
+   háttere átlátszó, így nincs dupla háttér a levágásnál). */
+.flip-half.top .flip-num,
+.flip-leaf.top .flip-num {
+    top: 0;
+}
+
+.flip-half.bottom .flip-num,
+.flip-leaf.bottom .flip-num {
+    top: auto;
+    bottom: 0;
+}
+
+/* Felső fény a fix felső félen (a forgó old fél saját ::before-ja van). */
+.flip-half.top::before {
     content: '';
     position: absolute;
-    width: 100%;
-    height: 50%;
-    top: 0;
-    left: 0;
+    inset: 0;
     background: var(--digit-gloss);
     z-index: 1;
+    pointer-events: none;
 }
 
-/* Középső vágás */
-.digit::after {
+/* A forga felső fél (old) a néző felé fordul, ezért a fix felső fél
+   (az új szám) a régi fél eltűnése előtt nem látsszon: 0,22 s-ig a
+   .flip-leaf.old takarja, utána az új felső fél jelenik meg. */
+
+/* Középső vágás a két fél között */
+.flip-unit::after {
     content: '';
     position: absolute;
-    width: 100%;
-    height: 4px;
-    background: var(--digit-split);
-    top: 50%;
     left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
     transform: translateY(-50%);
-    z-index: 10;
+    background: var(--digit-split);
     box-shadow: var(--digit-split-shadow);
+    z-index: 30;
+    pointer-events: none;
 }
 
 /* Oldalsó tartók */
 .flip-unit::before,
-.flip-unit::after {
+.flip-card::after {
     content: '';
     position: absolute;
     width: 8px;
@@ -441,38 +504,181 @@ body {
     background: var(--pin-bg);
     top: 50%;
     transform: translateY(-50%);
-    z-index: 20;
+    z-index: 40;
     border-radius: 2px;
     box-shadow: var(--pin-shadow);
+    pointer-events: none;
 }
 
 .flip-unit::before {
     left: -4px;
 }
 
-.flip-unit::after {
+.flip-card::after {
     right: -4px;
 }
 
-.flip-card {
-    position: relative;
+/* Animáló levelek (.flip-card gyerekei):
+   A LEVÉL maga a mozgó elem: fél kártya magas, overflow: hidden, saját
+   kártya-háttérrel — a benne lévő .flip-num a TELJES kártya méretű szám,
+   a levél a megfelelő felét mutatja. A keretet és a lekerekítést a fix
+   fél-rétegek adják (a levélnek nincs külön borderje, így nem lesz
+   dupla keret).
+   A vetítés 2D-s: a régi felső fél a vágásnál (a levél alsó éle) a néző
+   felé fordul, ezért a vetülete a vágás felé összehúzódik (scaleY 1 -> 0);
+   az új alsó fél a vágásnál (a levél felső éle) 0 magasságról nyílik ki
+   a helyére (scaleY 0 -> 1). */
+.flip-leaf {
+    position: absolute;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: 50%;
+    overflow: hidden;
+    background-position: top;
+    background-size: 100% calc(var(--clock-size) * 1.4);
+    background-color: transparent;
+    background-image: none;
+    pointer-events: none;
+    visibility: hidden;
     transform-style: preserve-3d;
-    transition: transform 0.6s;
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
-.flip-card.flipping {
-    animation: flip 0.6s ease-in-out;
+.flip-leaf.top {
+    top: 0;
+    background-image: var(--digit-bg);
+    background-position: top;
 }
 
-@keyframes flip {
+.flip-leaf.bottom {
+    bottom: 0;
+    background-image: var(--digit-bg);
+    background-position: bottom;
+}
+
+.flip-leaf.old {
+    z-index: 20;
+    transform-origin: 50% 100%;
+}
+
+/* A levél hátlapja: a forgás közben (amikor a lap a vágásnál "élen áll")
+   a lap néző felőli fele is látható legyen, ne csak a vékony él. */
+.flip-leaf::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--digit-bg-top, #3a3a3a), var(--digit-bg-bottom, #1e1e1e));
+    backface-visibility: hidden;
+    transform: rotateX(180deg);
+    pointer-events: none;
+}
+
+.flip-leaf.old .flip-num::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--digit-gloss);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.flip-leaf.new {
+    z-index: 25;
+    transform-origin: 50% 0%;
+}
+
+.flip-leaf.new .flip-num::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.75) 100%);
+    pointer-events: none;
+}
+
+/* A teljes animáció kb. 0,45 s (a referenciához hasonlóan): a régi felső
+   fél 0–0,22 s alatt fordul le a vágásnál, majd eltűnik; az új alsó fél
+   0,22 s-nál indul és 0,23 s alatt simul a helyére. */
+.flip-card.flipping .flip-leaf.old,
+.flip-card.flipping .flip-leaf.new {
+    visibility: visible;
+}
+
+/* A rejtett alapállapot (az animáció 'both' kitöltése felülírja) */
+.flip-leaf.old {
+    transform: rotateX(0deg);
+}
+
+.flip-leaf.new {
+    transform: rotateX(-90deg);
+}
+
+/* A régi felső fél a vágásnál (transform-origin: 50% 100%) a néző felé
+   lefordul: a felső éle körbejár, a lap 0 -> 90 fokot fordul (rotateX pozitív
+   irány a néző felé), a végén a vágásnál élen áll és eltűnik. */
+.flip-card.flipping .flip-leaf.old {
+    animation: flip-old 0.3s cubic-bezier(0.55, 0.05, 0.75, 0.35) both;
+}
+
+.flip-card.flipping .flip-leaf.old .flip-num::before {
+    animation: flip-old-shade 0.3s ease-in both;
+}
+
+/* Az új alsó fél a vágásnál (transform-origin: 50% 0%) a néző felől
+   nyílik ki: -90 fokról (a vágásnál élen állva) fordul le 0 fokra. */
+.flip-card.flipping .flip-leaf.new {
+    animation: flip-new 0.3s 0.3s cubic-bezier(0.25, 0.4, 0.45, 1) both;
+}
+
+.flip-card.flipping .flip-leaf.new .flip-num::before {
+    animation: flip-new-shade 0.3s 0.3s ease-out both;
+}
+
+@keyframes flip-old {
     0% {
         transform: rotateX(0deg);
     }
 
     100% {
-        transform: rotateX(-180deg);
+        transform: rotateX(90deg);
+    }
+}
+
+@keyframes flip-old-shade {
+    0% {
+        opacity: 0;
+    }
+
+    70% {
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes flip-new {
+    0% {
+        transform: rotateX(-90deg);
+    }
+
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+@keyframes flip-new-shade {
+    0% {
+        opacity: 0.9;
+    }
+
+    35% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
     }
 }
 
@@ -936,12 +1142,12 @@ body {
         padding: 2vmin;
     }
 
-    .digit::after {
+    .flip-unit::after {
         height: 3px;
     }
 
     .flip-unit::before,
-    .flip-unit::after {
+    .flip-card::after {
         width: 6px;
         height: 16px;
     }
@@ -953,16 +1159,24 @@ body {
         border-radius: 20px;
     }
 
-    .digit {
+    .flip-half.top {
+        border-radius: 12px 12px 0 0;
+    }
+
+    .flip-half.bottom {
+        border-radius: 0 0 12px 12px;
+    }
+
+    .flip-card.flipping::before {
         border-radius: 12px;
     }
 
-    .digit::after {
+    .flip-unit::after {
         height: 2px;
     }
 
     .flip-unit::before,
-    .flip-unit::after {
+    .flip-card::after {
         width: 4px;
         height: 12px;
     }

@@ -8,7 +8,69 @@ window.ClockApp = window.ClockApp || {};
     let prevDigits = ['0', '0', '0', '0'];
     let isAnalog = false;
 
-    /* ---------- Flip clock ---------- */
+    /* ---------- Flip clock ----------
+       Every .flip-card has four layers:
+       - .flip-half.top    : the statics top half (OLD digit until old leaf is gone,
+                             then the NEW digit's top half shows underneath)
+       - .flip-half.bottom : the OLD digit's bottom half until the new leaf lands
+       - .flip-leaf.old    : the OLD digit's top half, folds down around the split line
+       - .flip-leaf.new    : the NEW digit's bottom half, unfolds from the split line
+       Every layer shows exactly one digit; the static halves switch right when
+       the leaf covering them is gone, so nothing ever shows a mix of two digits. */
+
+    function flipDigit(unit, next) {
+        const card = unit.querySelector('.flip-card');
+        const topNum = card.querySelector('.flip-half.top .flip-num');
+        const bottomNum = card.querySelector('.flip-half.bottom .flip-num');
+        const oldNum = card.querySelector('.flip-leaf.old .flip-num');
+        const newNum = card.querySelector('.flip-leaf.new .flip-num');
+        const oldLeaf = card.querySelector('.flip-leaf.old');
+        const newLeaf = card.querySelector('.flip-leaf.new');
+        // While idle all four layers show the same digit, so the current value
+        // can be read from any of them.
+        const prev = bottomNum.textContent.trim();
+        const value = String(next).trim();
+        if (value === prev) return;
+
+        // Cancel a running animation: drop its listeners and snap back to the old digit.
+        if (card._flipEnds) {
+            oldLeaf.removeEventListener('animationend', card._flipEnds.old);
+            newLeaf.removeEventListener('animationend', card._flipEnds.new);
+            card._flipEnds = null;
+        }
+        card.classList.remove('flipping');
+        card.classList.add('static');
+        oldNum.textContent = prev;
+        topNum.textContent = prev;
+        bottomNum.textContent = prev;
+
+        void card.offsetWidth; // force reflow so the animations restart
+
+        // All static layers still show the OLD digit; the moving leaves carry the
+        // new top / bottom. When the old leaf is gone (0.30 s, it stands edge-on at
+        // the split line) the static top half switches to the new digit, and when
+        // the new leaf lands (another 0.30 s) the static bottom half does the same.
+        newNum.textContent = value;
+        card.classList.remove('static');
+        card.classList.add('flipping');
+
+        const onOldEnd = event => {
+            if (event.target !== oldLeaf || event.animationName !== 'flip-old') return;
+            oldLeaf.removeEventListener('animationend', onOldEnd);
+            topNum.textContent = value;
+        };
+        const onNewEnd = event => {
+            if (event.target !== newLeaf || event.animationName !== 'flip-new') return;
+            newLeaf.removeEventListener('animationend', onNewEnd);
+            bottomNum.textContent = value;
+            card._flipEnds = null;
+            card.classList.remove('flipping');
+            card.classList.add('static');
+        };
+        card._flipEnds = { old: onOldEnd, new: onNewEnd };
+        oldLeaf.addEventListener('animationend', onOldEnd);
+        newLeaf.addEventListener('animationend', onNewEnd);
+    }
 
     function updateFlipClock(now) {
         const h = String(now.getHours()).padStart(2, '0');
@@ -17,12 +79,8 @@ window.ClockApp = window.ClockApp || {};
 
         digits.forEach((digit, i) => {
             if (digit === prevDigits[i]) return;
-            const el = document.getElementById(FLIP_IDS[i]);
-            el.style.animation = 'none';
-            setTimeout(() => {
-                el.textContent = digit;
-                el.style.animation = 'flip 0.6s ease-in-out';
-            }, 10);
+            const unit = document.getElementById(FLIP_IDS[i]);
+            if (unit) flipDigit(unit, digit);
         });
 
         prevDigits = digits;
