@@ -212,6 +212,195 @@
     --swatch-ring: rgba(232, 248, 246, 0.95);
 }
 
+/* Dark: Fenyves (forest green, stone, berry red) */
+:root[data-theme="fenyves"] {
+    --bg-color: #161b19;
+    --bg-tint: #1e2a25;
+    --bg-gradient: linear-gradient(135deg, #1f2a26 0%, #141917 100%);
+    --bg-class: linear-gradient(135deg, #2e1a1b 0%, #1d1011 100%);
+    --bg-break: linear-gradient(135deg, #1c2a23 0%, #101a16 100%);
+    --text: #e6ebe4;
+    --bar-bg: rgba(8, 12, 10, 0.45);
+
+    --digit-color: #edf1e9;
+    --digit-bg: linear-gradient(180deg, #46524a 0%, #374239 50%, #2a342d 50%, #1f2822 100%);
+    --digit-border: #0d1310;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --digit-gloss: linear-gradient(to bottom, rgba(160, 190, 170, 0.16) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #0d1310;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(0, 0, 0, 0.55);
+
+    --wrapper-bg: linear-gradient(145deg, #3d4a42, #28322c);
+    --wrapper-border: #101713;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(200, 220, 205, 0.09);
+
+    --pin-bg: linear-gradient(90deg, #101713 0%, #2c3830 50%, #101713 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(200, 220, 205, 0.1);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+    --heading-shadow: 0 0 14px rgba(190, 215, 195, 0.18);
+
+    --analog-face: radial-gradient(circle at 30% 30%, #4a564c, #2a342d);
+    --analog-border: #101713;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(0, 0, 0, 0.45),
+        inset 5px 5px 10px rgba(200, 220, 205, 0.07);
+    --analog-hand: #edf1e9;
+    --analog-marker: #edf1e9;
+    --analog-marker-minor: rgba(237, 241, 233, 0.45);
+    --analog-number: #edf1e9;
+    --analog-accent: #c8343a;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+    --control-bg: rgba(200, 220, 205, 0.09);
+    --control-bg-hover: rgba(200, 220, 205, 0.22);
+    --control-color: #edf1e9;
+    --control-ring: rgba(200, 220, 205, 0.4);
+
+    --overlay-bg: rgba(6, 10, 8, 0.82);
+    --panel-bg: #26312a;
+    --panel-border: #3b4a40;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --row-bg: rgba(200, 220, 205, 0.06);
+    --input-bg: #34423a;
+    --input-border: #4a5a4f;
+    --input-color: #edf1e9;
+
+    --btn-primary-bg: #6c7f72;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #4d5f53;
+    --btn-secondary-color: #edf1e9;
+    --btn-danger-bg: #c8343a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(237, 241, 233, 0.95);
+}
+
+/* Dark: Jégkorona (deep teal, ice blue, mint accent) */
+:root[data-theme="jegkorona"] {
+    --bg-color: #0b1d26;
+    --bg-tint: #12333d;
+    --bg-gradient: linear-gradient(135deg, #112c38 0%, #0a1a22 100%);
+    --bg-class: linear-gradient(135deg, #2b1d2a 0%, #1a1119 100%);
+    --bg-break: linear-gradient(135deg, #123a3f 0%, #0b2327 100%);
+    --text: #e2f0f5;
+    --bar-bg: rgba(4, 14, 20, 0.45);
+
+    --digit-color: #eef8fc;
+    --digit-bg: linear-gradient(180deg, #3a5868 0%, #2c4756 50%, #223846 50%, #182a35 100%);
+    --digit-border: #081720;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --digit-gloss: linear-gradient(to bottom, rgba(160, 210, 235, 0.18) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #081720;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(0, 0, 0, 0.55);
+
+    --wrapper-bg: linear-gradient(145deg, #2e4a5a, #1e3442);
+    --wrapper-border: #0b1c26;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(170, 220, 240, 0.1);
+
+    --pin-bg: linear-gradient(90deg, #0b1c26 0%, #27414f 50%, #0b1c26 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(170, 220, 240, 0.12);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+    --heading-shadow: 0 0 14px rgba(170, 220, 240, 0.2);
+
+    --analog-face: radial-gradient(circle at 30% 30%, #3c5a6b, #1f3341);
+    --analog-border: #0b1c26;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(0, 0, 0, 0.45),
+        inset 5px 5px 10px rgba(170, 220, 240, 0.08);
+    --analog-hand: #eef8fc;
+    --analog-marker: #eef8fc;
+    --analog-marker-minor: rgba(238, 248, 252, 0.45);
+    --analog-number: #eef8fc;
+    --analog-accent: #7fd1c0;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+    --control-bg: rgba(170, 220, 240, 0.1);
+    --control-bg-hover: rgba(170, 220, 240, 0.24);
+    --control-color: #eef8fc;
+    --control-ring: rgba(170, 220, 240, 0.45);
+
+    --overlay-bg: rgba(4, 12, 18, 0.82);
+    --panel-bg: #1c303c;
+    --panel-border: #2f4d5d;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --row-bg: rgba(170, 220, 240, 0.06);
+    --input-bg: #27414f;
+    --input-border: #3a5a6b;
+    --input-color: #eef8fc;
+
+    --btn-primary-bg: #4f9f97;
+    --btn-primary-color: #06222a;
+    --btn-secondary-bg: #3c5868;
+    --btn-secondary-color: #eef8fc;
+    --btn-danger-bg: #d87070;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(238, 248, 252, 0.95);
+}
+
+/* Dark: Terra (espresso, copper, amber) */
+:root[data-theme="terra"] {
+    --bg-color: #1f100c;
+    --bg-tint: #3a2016;
+    --bg-gradient: linear-gradient(135deg, #2c1811 0%, #190d0a 100%);
+    --bg-class: linear-gradient(135deg, #441414 0%, #2a0b0b 100%);
+    --bg-break: linear-gradient(135deg, #2a3517 0%, #181f0c 100%);
+    --text: #f5e7d8;
+    --bar-bg: rgba(12, 6, 4, 0.45);
+
+    --digit-color: #fcf1e3;
+    --digit-bg: linear-gradient(180deg, #5c3a2a 0%, #4a2d20 50%, #38221a 50%, #2a1913 100%);
+    --digit-border: #140a06;
+    --digit-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --digit-gloss: linear-gradient(to bottom, rgba(240, 180, 110, 0.16) 0%, rgba(0, 0, 0, 0) 100%);
+    --digit-split: #140a06;
+    --digit-split-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(0, 0, 0, 0.55);
+
+    --wrapper-bg: linear-gradient(145deg, #4e3024, #321f18);
+    --wrapper-border: #160c08;
+    --wrapper-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(245, 200, 150, 0.1);
+
+    --pin-bg: linear-gradient(90deg, #160c08 0%, #442a20 50%, #160c08 100%);
+    --pin-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(245, 200, 150, 0.12);
+
+    --separator-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+    --heading-shadow: 0 0 14px rgba(245, 200, 150, 0.18);
+
+    --analog-face: radial-gradient(circle at 30% 30%, #5e3a2c, #301d17);
+    --analog-border: #160c08;
+    --analog-shadow: 0 30px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(0, 0, 0, 0.45),
+        inset 5px 5px 10px rgba(245, 200, 150, 0.08);
+    --analog-hand: #fcf1e3;
+    --analog-marker: #fcf1e3;
+    --analog-marker-minor: rgba(252, 241, 227, 0.45);
+    --analog-number: #fcf1e3;
+    --analog-accent: #e0a44a;
+    --hand-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+    --control-bg: rgba(245, 200, 150, 0.1);
+    --control-bg-hover: rgba(245, 200, 150, 0.24);
+    --control-color: #fcf1e3;
+    --control-ring: rgba(245, 200, 150, 0.45);
+
+    --overlay-bg: rgba(10, 5, 3, 0.82);
+    --panel-bg: #2e1c15;
+    --panel-border: #4a3024;
+    --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --row-bg: rgba(245, 200, 150, 0.06);
+    --input-bg: #3a241b;
+    --input-border: #573a2b;
+    --input-color: #fcf1e3;
+
+    --btn-primary-bg: #c47a35;
+    --btn-primary-color: #1f100c;
+    --btn-secondary-bg: #5a382a;
+    --btn-secondary-color: #fcf1e3;
+    --btn-danger-bg: #d45a4a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(252, 241, 227, 0.95);
+}
+
 /* Light pastel: Blossom */
 :root[data-theme="blossom"] {
     --bg-color: #f6dde6;
@@ -336,6 +525,195 @@
     --btn-danger-color: #ffffff;
 
     --swatch-ring: rgba(51, 80, 79, 0.85);
+}
+
+/* Light: Sósavany (cream paper, teal, sand) */
+:root[data-theme="sosavany"] {
+    --bg-color: #f6efe2;
+    --bg-tint: #e3d6c2;
+    --bg-gradient: linear-gradient(135deg, #fbf6ec 0%, #f6efe2 100%);
+    --bg-class: linear-gradient(135deg, #f8dfd8 0%, #efc9bf 100%);
+    --bg-break: linear-gradient(135deg, #d9eee7 0%, #b9dfd4 100%);
+    --text: #2e3a3a;
+    --bar-bg: rgba(255, 252, 245, 0.55);
+
+    --digit-color: #2f4343;
+    --digit-bg: linear-gradient(180deg, #fffdf8 0%, #f1e9da 50%, #e6dcc8 50%, #d8cbb2 100%);
+    --digit-border: #c9bba3;
+    --digit-shadow: 0 5px 15px rgba(120, 100, 70, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --digit-gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+    --digit-split: #b9a98e;
+    --digit-split-shadow: 0 2px 4px rgba(120, 100, 70, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+    --wrapper-bg: linear-gradient(145deg, #f7f0e3, #e9dfcc);
+    --wrapper-border: #cdbfa8;
+    --wrapper-shadow: 0 20px 50px rgba(120, 100, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    --pin-bg: linear-gradient(90deg, #b9a98e 0%, #e6dcc8 50%, #b9a98e 100%);
+    --pin-shadow: inset 0 1px 2px rgba(120, 100, 70, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --separator-shadow: 0 4px 8px rgba(120, 100, 70, 0.2);
+    --heading-shadow: none;
+
+    --analog-face: radial-gradient(circle at 30% 30%, #fffdf8, #ecdfc8);
+    --analog-border: #b9a98e;
+    --analog-shadow: 0 20px 40px rgba(120, 100, 70, 0.28), inset 0 0 20px rgba(90, 75, 50, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.85), inset -5px -5px 15px rgba(90, 75, 50, 0.08);
+    --analog-hand: #2f4343;
+    --analog-marker: #2f4343;
+    --analog-marker-minor: rgba(47, 67, 67, 0.45);
+    --analog-number: #2f4343;
+    --analog-accent: #2f8f83;
+    --hand-shadow: 0 2px 5px rgba(120, 100, 70, 0.35);
+
+    --control-bg: rgba(60, 80, 75, 0.08);
+    --control-bg-hover: rgba(60, 80, 75, 0.18);
+    --control-color: #2f4343;
+    --control-ring: rgba(60, 80, 75, 0.4);
+
+    --overlay-bg: rgba(70, 60, 45, 0.25);
+    --panel-bg: #fcf8f0;
+    --panel-border: #ddd0b9;
+    --panel-shadow: 0 10px 30px rgba(120, 100, 70, 0.22);
+    --row-bg: rgba(60, 80, 75, 0.05);
+    --input-bg: #f0e8d8;
+    --input-border: #c9bba3;
+    --input-color: #2e3a3a;
+
+    --btn-primary-bg: #2f8f83;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #ddd0b9;
+    --btn-secondary-color: #2e3a3a;
+    --btn-danger-bg: #d0695a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(47, 67, 67, 0.85);
+}
+
+/* Light: Őszi (warm paper, orange leaf, steel blue accent) */
+:root[data-theme="oszi"] {
+    --bg-color: #f7e9d6;
+    --bg-tint: #e8cfae;
+    --bg-gradient: linear-gradient(135deg, #fbf1e1 0%, #f5e2c8 100%);
+    --bg-class: linear-gradient(135deg, #f6d6c2 0%, #eab79b 100%);
+    --bg-break: linear-gradient(135deg, #d8e6ee 0%, #b7d0de 100%);
+    --text: #3c2f24;
+    --bar-bg: rgba(255, 252, 246, 0.55);
+
+    --digit-color: #4a3323;
+    --digit-bg: linear-gradient(180deg, #fffbf3 0%, #f7e9d4 50%, #eedcc2 50%, #e3cba9 100%);
+    --digit-border: #d4b893;
+    --digit-shadow: 0 5px 15px rgba(150, 100, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --digit-gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+    --digit-split: #c4a47c;
+    --digit-split-shadow: 0 2px 4px rgba(150, 100, 55, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+    --wrapper-bg: linear-gradient(145deg, #f9ead6, #ecd4b4);
+    --wrapper-border: #d4b893;
+    --wrapper-shadow: 0 20px 50px rgba(150, 100, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    --pin-bg: linear-gradient(90deg, #c4a47c 0%, #eedcc2 50%, #c4a47c 100%);
+    --pin-shadow: inset 0 1px 2px rgba(150, 100, 55, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --separator-shadow: 0 4px 8px rgba(150, 100, 55, 0.2);
+    --heading-shadow: none;
+
+    --analog-face: radial-gradient(circle at 30% 30%, #fffbf3, #f0dcc0);
+    --analog-border: #c4a47c;
+    --analog-shadow: 0 20px 40px rgba(150, 100, 55, 0.28), inset 0 0 20px rgba(110, 70, 35, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.85), inset -5px -5px 15px rgba(110, 70, 35, 0.08);
+    --analog-hand: #4a3323;
+    --analog-marker: #4a3323;
+    --analog-marker-minor: rgba(74, 51, 35, 0.45);
+    --analog-number: #4a3323;
+    --analog-accent: #d9792f;
+    --hand-shadow: 0 2px 5px rgba(150, 100, 55, 0.35);
+
+    --control-bg: rgba(110, 70, 35, 0.08);
+    --control-bg-hover: rgba(110, 70, 35, 0.18);
+    --control-color: #4a3323;
+    --control-ring: rgba(110, 70, 35, 0.4);
+
+    --overlay-bg: rgba(80, 50, 30, 0.25);
+    --panel-bg: #fdf6ea;
+    --panel-border: #e2cda9;
+    --panel-shadow: 0 10px 30px rgba(150, 100, 55, 0.22);
+    --row-bg: rgba(110, 70, 35, 0.05);
+    --input-bg: #f3e2c8;
+    --input-border: #d4b893;
+    --input-color: #3c2f24;
+
+    --btn-primary-bg: #d9792f;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #e5d0b0;
+    --btn-secondary-color: #3c2f24;
+    --btn-danger-bg: #c9584a;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(74, 51, 35, 0.85);
+}
+
+/* Light: Karácsony (snow white, blush, berry red) */
+:root[data-theme="karacsony"] {
+    --bg-color: #fdf1e7;
+    --bg-tint: #f3d9c8;
+    --bg-gradient: linear-gradient(135deg, #fff8f1 0%, #fbe6d6 100%);
+    --bg-class: linear-gradient(135deg, #fbd9d1 0%, #f1b9ad 100%);
+    --bg-break: linear-gradient(135deg, #dcefe0 0%, #bcdcc4 100%);
+    --text: #4a2a2e;
+    --bar-bg: rgba(255, 255, 255, 0.6);
+
+    --digit-color: #5c2a30;
+    --digit-bg: linear-gradient(180deg, #fffaf6 0%, #f9e6da 50%, #f0d3c2 50%, #e4bda8 100%);
+    --digit-border: #d9ad98;
+    --digit-shadow: 0 5px 15px rgba(160, 80, 70, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --digit-gloss: linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+    --digit-split: #c99781;
+    --digit-split-shadow: 0 2px 4px rgba(160, 80, 70, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+    --wrapper-bg: linear-gradient(145deg, #fdeee3, #f2d5c3);
+    --wrapper-border: #d9ad98;
+    --wrapper-shadow: 0 20px 50px rgba(160, 80, 70, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    --pin-bg: linear-gradient(90deg, #c99781 0%, #f0d3c2 50%, #c99781 100%);
+    --pin-shadow: inset 0 1px 2px rgba(160, 80, 70, 0.32), 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    --separator-shadow: 0 4px 8px rgba(160, 80, 70, 0.2);
+    --heading-shadow: none;
+
+    --analog-face: radial-gradient(circle at 30% 30%, #fffaf6, #f5dccd);
+    --analog-border: #c99781;
+    --analog-shadow: 0 20px 40px rgba(160, 80, 70, 0.28), inset 0 0 20px rgba(120, 50, 50, 0.08),
+        inset 10px 10px 20px rgba(255, 255, 255, 0.85), inset -5px -5px 15px rgba(120, 50, 50, 0.08);
+    --analog-hand: #5c2a30;
+    --analog-marker: #5c2a30;
+    --analog-marker-minor: rgba(92, 42, 48, 0.45);
+    --analog-number: #5c2a30;
+    --analog-accent: #c8343a;
+    --hand-shadow: 0 2px 5px rgba(160, 80, 70, 0.35);
+
+    --control-bg: rgba(120, 50, 55, 0.08);
+    --control-bg-hover: rgba(120, 50, 55, 0.18);
+    --control-color: #5c2a30;
+    --control-ring: rgba(120, 50, 55, 0.4);
+
+    --overlay-bg: rgba(90, 45, 45, 0.25);
+    --panel-bg: #fffaf6;
+    --panel-border: #eccbb9;
+    --panel-shadow: 0 10px 30px rgba(160, 80, 70, 0.22);
+    --row-bg: rgba(120, 50, 55, 0.05);
+    --input-bg: #f8e6d9;
+    --input-border: #d9ad98;
+    --input-color: #4a2a2e;
+
+    --btn-primary-bg: #c8343a;
+    --btn-primary-color: #ffffff;
+    --btn-secondary-bg: #ecd3c4;
+    --btn-secondary-color: #4a2a2e;
+    --btn-danger-bg: #b3202f;
+    --btn-danger-color: #ffffff;
+
+    --swatch-ring: rgba(92, 42, 48, 0.85);
 }
 
 /* 3. Base / layout --------------------------------------------------------- */
@@ -1002,7 +1380,10 @@ body {
 }
 
 :root[data-theme="blossom"] .schedule-row input[type="time"],
-:root[data-theme="mint"] .schedule-row input[type="time"] {
+:root[data-theme="mint"] .schedule-row input[type="time"],
+:root[data-theme="sosavany"] .schedule-row input[type="time"],
+:root[data-theme="oszi"] .schedule-row input[type="time"],
+:root[data-theme="karacsony"] .schedule-row input[type="time"] {
     color-scheme: light;
 }
 

@@ -6,11 +6,12 @@ window.ClockApp = window.ClockApp || {};
     'use strict';
 
     const THEMES = [
+        /* --- 5 sötét téma --- */
         {
             id: 'midnight',
             name: 'Midnight',
             kind: 'Sötét',
-            swatches: ['#2a2a2a', '#4a4a4a', '#8fce62']
+            swatches: ['#2a2a2a', '#8fce62', '#ffffff']
         },
         {
             id: 'wisteria',
@@ -19,11 +20,24 @@ window.ClockApp = window.ClockApp || {};
             swatches: ['#2a2438', '#4b4266', '#c9b8f0']
         },
         {
-            id: 'sea',
-            name: 'Sea',
-            kind: 'Sötét pasztell',
-            swatches: ['#1f313a', '#3b5563', '#9fd8d3']
+            id: 'fenyves',
+            name: 'Fenyves',
+            kind: 'Sötét',
+            swatches: ['#161b19', '#6c766c', '#b3202f']
         },
+        {
+            id: 'jegkorona',
+            name: 'Jégkorona',
+            kind: 'Sötét',
+            swatches: ['#0b1d26', '#2d4a58', '#8ec4b8']
+        },
+        {
+            id: 'terra',
+            name: 'Terra',
+            kind: 'Sötét',
+            swatches: ['#24130f', '#5a2a1f', '#d99a3d']
+        },
+        /* --- 5 világos téma --- */
         {
             id: 'blossom',
             name: 'Blossom',
@@ -31,10 +45,28 @@ window.ClockApp = window.ClockApp || {};
             swatches: ['#fdeef2', '#efd7e0', '#c98aa0']
         },
         {
+            id: 'sosavany',
+            name: 'Sósavany',
+            kind: 'Világos',
+            swatches: ['#f6efe2', '#e3d6c2', '#2f8f83']
+        },
+        {
+            id: 'oszi',
+            name: 'Őszi',
+            kind: 'Világos',
+            swatches: ['#f7e9d6', '#d9a066', '#2e5a6e']
+        },
+        {
             id: 'mint',
             name: 'Mint',
             kind: 'Világos pasztell',
             swatches: ['#e8f6f0', '#d3ebdf', '#6fb8a0']
+        },
+        {
+            id: 'karacsony',
+            name: 'Karácsony',
+            kind: 'Világos',
+            swatches: ['#fdf1e7', '#e8b59b', '#c8343a']
         }
     ];
 
